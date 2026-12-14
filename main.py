@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Exact minimum vertex cover for batches of small undirected graphs.
 
+Revised after brute-force cross-checks on random small graphs.
+
 Branch and bound on bitmask adjacency: pick the highest-degree
 vertex v; either v is in the cover, or every neighbour of v is.
 A greedy maximal matching gives a lower bound (each matched edge
@@ -18,7 +20,7 @@ import glob
 import os
 import sys
 
-sys.setrecursionlimit(10000)
+sys.setrecursionlimit(10000)  # branching depth stays far below this
 
 
 def matching_bound(adj, alive):
